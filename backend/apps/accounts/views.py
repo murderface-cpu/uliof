@@ -20,7 +20,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
     def get_object(self):
         obj = super().get_object()
-        # Section 6.4: case data scoping — but User mgmt is admin-only
+        # Section 6.4: case data scoping - but User mgmt is admin-only
         return obj
 
     @action(detail=True, methods=["patch"], url_path="role")

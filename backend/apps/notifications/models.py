@@ -24,4 +24,4 @@ class Notification(TimestampedModel):
         indexes = [models.Index(fields=["user", "read_at", "-created_at"])]
 
     def __str__(self):
-        return f"[{self.kind}] {self.user_id} — {self.subject[:50]}"
+        return f"[{self.kind}] {self.user_id} - {self.subject[:50]}"

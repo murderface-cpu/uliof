@@ -82,7 +82,7 @@ def notify_case_intake(case):
     """Notify survivor + assigned officer about a new case."""
     body = (
         f"Your case {case.case_number} has been received and assigned status: {case.status}. "
-        f"You will be contacted within 48 hours. — Haki Yetu"
+        f"You will be contacted within 48 hours. - Haki Yetu"
     )
     if case.survivor_id:
         send_sms(case.survivor, f"[Haki Yetu] {body}", metadata={"case_id": case.id})

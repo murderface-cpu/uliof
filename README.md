@@ -1,6 +1,6 @@
 # Haki Yetu
 
-> *Our Rights* — Confidential support, legal aid, and safe pathways for women in Nakuru's informal settlements.
+> *Our Rights* - Confidential support, legal aid, and safe pathways for women in Nakuru's informal settlements.
 
 Production-ready enterprise platform per the June 2026 spec: Django 5 + DRF backend with 9 apps, Vue 3 + Vite + Pinia SPA frontend, bilingual (EN / SW), Kenya Data Protection Act 2019 compliant.
 
@@ -119,16 +119,16 @@ After `seed_demo`:
 
 All endpoints under `/api/v1/`:
 
-- **Auth** — register, login, MFA verify, refresh, logout, /me, password reset, anonymous session
-- **Cases** — list/create/get/update + nested: `updates`, `documents`, `safety`, `referral`, `escalate`, `close`, `reopen`, `my`, `anonymous/`, `anonymous/{token}/`
-- **Resources** — list/detail/featured/categories
-- **Events** — list/upcoming/{id}/register/
-- **Reports** — field (CRUD), impact (summary, by-settlement), donor (list/generate)
-- **Referrals** — organisations (incl. `/map` GeoJSON), services, request
-- **CMS** — pages, hero (active), announcements
-- **Notifications** — list/mark read/mark all read
-- **Analytics** — `/kpi/`, `/track/`
-- **System** — `/health/`, `/`, `/api/docs/`, `/api/schema/`
+- **Auth** - register, login, MFA verify, refresh, logout, /me, password reset, anonymous session
+- **Cases** - list/create/get/update + nested: `updates`, `documents`, `safety`, `referral`, `escalate`, `close`, `reopen`, `my`, `anonymous/`, `anonymous/{token}/`
+- **Resources** - list/detail/featured/categories
+- **Events** - list/upcoming/{id}/register/
+- **Reports** - field (CRUD), impact (summary, by-settlement), donor (list/generate)
+- **Referrals** - organisations (incl. `/map` GeoJSON), services, request
+- **CMS** - pages, hero (active), announcements
+- **Notifications** - list/mark read/mark all read
+- **Analytics** - `/kpi/`, `/track/`
+- **System** - `/health/`, `/`, `/api/docs/`, `/api/schema/`
 
 All write endpoints accept / return the standard envelope:
 
@@ -143,7 +143,7 @@ All write endpoints accept / return the standard envelope:
 - Soft-delete via `SoftDeleteModel` (right-to-erasure workflow).
 - Anonymous cases tracked by SHA-256 hashed token (one-way).
 - Anonymous sessions expire after 90 days (configurable), purged by `purge_anonymous_sessions` Celery task.
-- Audit log is append-only (no updates or deletes, even for superadmin — enforced in `AuditLog.save` and admin).
+- Audit log is append-only (no updates or deletes, even for superadmin - enforced in `AuditLog.save` and admin).
 - Right-to-erasure endpoint: `DELETE /api/v1/auth/me/` anonymises and disables the user.
 - Data retention constants: `DATA_RETENTION_DAYS_CASE=2555` (7y), `DATA_RETENTION_DAYS_ANONYMOUS=90`.
 
@@ -159,19 +159,19 @@ All write endpoints accept / return the standard envelope:
 
 - **Frontend**: `npm run build` → `dist/` served by Nginx (see `frontend/nginx.conf` for SPA fallback + `/api` proxy).
 - **Backend**: Gunicorn behind Nginx, Sentry for monitoring, S3/R2 for media in production.
-- **CI/CD**: GitHub Actions workflow per spec section 13 (placeholders — wire to your registry).
+- **CI/CD**: GitHub Actions workflow per spec section 13 (placeholders - wire to your registry).
 - **Kubernetes**: 3 Django replicas, 2 Celery workers, 1 Celery beat CronJob, HPA on CPU 70%.
 
 ## Documentation
 
 All project documentation lives in `docs/`:
 
-- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — system overview, backend/frontend layout, data model, design decisions
-- **[`docs/API_REFERENCE.md`](docs/API_REFERENCE.md)** — every endpoint, request/response shapes, error codes
-- **[`docs/SECURITY.md`](docs/SECURITY.md)** — threat model, Kenya DPA 2019 alignment, safeguarding, incident response
-- **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** — local dev, production hardening, Kubernetes, CI/CD, backups, rollback
-- **[`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)** — branching, testing, i18n, accessibility, working with sensitive data
-- **[`CHANGELOG.md`](CHANGELOG.md)** — release notes
+- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** - system overview, backend/frontend layout, data model, design decisions
+- **[`docs/API_REFERENCE.md`](docs/API_REFERENCE.md)** - every endpoint, request/response shapes, error codes
+- **[`docs/SECURITY.md`](docs/SECURITY.md)** - threat model, Kenya DPA 2019 alignment, safeguarding, incident response
+- **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** - local dev, production hardening, Kubernetes, CI/CD, backups, rollback
+- **[`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)** - branching, testing, i18n, accessibility, working with sensitive data
+- **[`CHANGELOG.md`](CHANGELOG.md)** - release notes
 
 See [`docs/README.md`](docs/README.md) for a task-oriented index.
 

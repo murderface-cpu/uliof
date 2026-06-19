@@ -13,7 +13,7 @@ All notable changes to Haki Yetu are documented here. The format follows [Keep a
 - `purge_anonymous_sessions` Celery task runs daily at 02:00 EAT
 
 ### Changed
-- Removed `dj-rest-auth` + `django-allauth` from `INSTALLED_APPS` — we use SimpleJWT directly
+- Removed `dj-rest-auth` + `django-allauth` from `INSTALLED_APPS` - we use SimpleJWT directly
 - `SoftDeleteModel` flushes in `seed_demo --flush` now use `all_objects` to catch soft-deleted rows
 
 ### Fixed
@@ -22,7 +22,7 @@ All notable changes to Haki Yetu are documented here. The format follows [Keep a
 
 ---
 
-## [1.0.0] — 2026-06-19
+## [1.0.0] - 2026-06-19
 
 ### Initial release
 
@@ -32,7 +32,7 @@ The first production-ready cut of the Haki Yetu platform, built against the June
 - Django 5.0 + DRF 3.15 + drf-spectacular
 - 9 apps: `accounts`, `cases`, `resources`, `events`, `reports`, `referrals`, `cms`, `notifications`, `analytics`
 - Custom `User` model with 8 roles, MFA (TOTP), account lockout, soft-delete, anonymous sessions (SHA-256 hashed)
-- Append-only `AuditLog` (no updates, no deletes — even for superadmin)
+- Append-only `AuditLog` (no updates, no deletes - even for superadmin)
 - Standard API envelope (`{ status, data, meta }` / `{ status, code, message, field_errors }`)
 - All endpoints from spec Section 3.2, plus the GeoJSON map endpoint for Leaflet
 - Celery 5 + Redis 7 + django-celery-beat with three scheduled tasks
@@ -61,15 +61,15 @@ The first production-ready cut of the Haki Yetu platform, built against the June
 - `.env.example` for both backend and frontend
 
 #### Documentation
-- `README.md` — quick start, layout, demo accounts
-- `docs/ARCHITECTURE.md` — system overview, backend layout, frontend layout, data model, security controls
-- `docs/API_REFERENCE.md` — every endpoint, request/response shapes, error codes
-- `docs/SECURITY.md` — threat model, Kenya DPA 2019 alignment, incident response
-- `docs/DEPLOYMENT.md` — local dev, production hardening, k8s, CI/CD, backups, rollback
-- `docs/CONTRIBUTING.md` — branching, testing, i18n, accessibility checklist
-- `docs/CHANGELOG.md` — this file
+- `README.md` - quick start, layout, demo accounts
+- `docs/ARCHITECTURE.md` - system overview, backend layout, frontend layout, data model, security controls
+- `docs/API_REFERENCE.md` - every endpoint, request/response shapes, error codes
+- `docs/SECURITY.md` - threat model, Kenya DPA 2019 alignment, incident response
+- `docs/DEPLOYMENT.md` - local dev, production hardening, k8s, CI/CD, backups, rollback
+- `docs/CONTRIBUTING.md` - branching, testing, i18n, accessibility checklist
+- `docs/CHANGELOG.md` - this file
 
 #### Verified
 - Backend: `python manage.py migrate` and `seed_demo --flush` complete cleanly
-- Backend: live API smoke test — landing, KPI, featured resources, upcoming events, JWT login all return correct envelopes
+- Backend: live API smoke test - landing, KPI, featured resources, upcoming events, JWT login all return correct envelopes
 - Frontend: `npm run build` produces 60 chunks (vue/charts/leaflet/forms vendor-split, route-lazy), 0 errors, ~600 KB gzipped total

@@ -80,7 +80,7 @@ const submit = async () => {
 
     <AppModal v-model="registerOpen" :title="t('events.registerTitle')" size="md">
       <div v-if="selected" class="space-y-3">
-        <p class="text-sm text-basalt-500">{{ selected.title }} — {{ formatDateTime(selected.start_datetime) }}</p>
+        <p class="text-sm text-basalt-500">{{ selected.title }} - {{ formatDateTime(selected.start_datetime) }}</p>
         <AppInput v-model="form.name" :label="t('events.registerName')" required />
         <AppInput v-model="form.email" type="email" :label="t('events.registerEmail')" />
         <AppInput v-model="form.phone" :label="t('events.registerPhone')" />

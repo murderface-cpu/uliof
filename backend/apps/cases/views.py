@@ -1,4 +1,4 @@
-"""Case views — list/create/detail/updates/documents/safety/referrals/anonymous tracking."""
+"""Case views - list/create/detail/updates/documents/safety/referrals/anonymous tracking."""
 import hashlib
 import logging
 import os
@@ -120,7 +120,7 @@ class CaseViewSet(viewsets.ModelViewSet):
             qs = case.documents.all()
             ser = CaseDocumentSerializer(qs, many=True, context={"request": request})
             return Response({"status": "success", "data": ser.data})
-        # POST — upload
+        # POST - upload
         f = request.FILES.get("file")
         if not f:
             raise APIError("No file provided.", code="NO_FILE", status_code=400, field_errors={"file": "Required."})

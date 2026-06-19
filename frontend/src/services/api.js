@@ -7,7 +7,7 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Request interceptor — attach JWT
+// Request interceptor - attach JWT
 api.interceptors.request.use(
   (config) => {
     const auth = useAuthStore()
@@ -20,7 +20,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
-// Response interceptor — handle 401 by refreshing once
+// Response interceptor - handle 401 by refreshing once
 let isRefreshing = false
 let pendingQueue = []
 

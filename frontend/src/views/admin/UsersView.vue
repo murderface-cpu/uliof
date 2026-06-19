@@ -66,7 +66,7 @@ const toggleActive = async (u) => {
                 @update:modelValue="(r) => changeRole(u, r)"
               />
             </td>
-            <td class="px-4 py-3 text-basalt-500">{{ u.settlement_zone || '—' }}</td>
+            <td class="px-4 py-3 text-basalt-500">{{ u.settlement_zone || '-' }}</td>
             <td class="px-4 py-3">
               <span v-if="u.mfa_enabled" class="badge badge-teal">Enabled</span>
               <span v-else class="badge badge-basalt">Off</span>

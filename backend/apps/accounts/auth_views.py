@@ -269,7 +269,7 @@ class PasswordResetView(APIView):
         ser = PasswordResetRequestSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         email = ser.validated_data["email"].lower()
-        # Always 200 — no enumeration
+        # Always 200 - no enumeration
         from apps.notifications.tasks import send_password_reset_email
         try:
             user = User.objects.get(email=email)

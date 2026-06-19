@@ -159,7 +159,7 @@ class MFAEnableSerializer(serializers.Serializer):
 
 
 class AnonymousSessionCreateSerializer(serializers.Serializer):
-    """No fields — token is created server-side."""
+    """No fields - token is created server-side."""
 
 
 class AnonymousSessionSerializer(serializers.ModelSerializer):

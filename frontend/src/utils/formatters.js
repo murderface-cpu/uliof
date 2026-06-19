@@ -21,7 +21,7 @@ export const formatPhone = (phone) => {
   return phone
 }
 
-export const formatCaseNumber = (n) => n || '—'
+export const formatCaseNumber = (n) => n || '-'
 
 export const truncate = (text, n = 140) => {
   if (!text) return ''

@@ -1,4 +1,4 @@
-"""Development settings — extends base."""
+"""Development settings - extends base."""
 from .base import *  # noqa
 from .base import INSTALLED_APPS, MIDDLEWARE
 

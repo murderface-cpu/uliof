@@ -1,4 +1,4 @@
-# Haki Yetu — Website Specification
+# Haki Yetu - Website Specification
 **Women's Rights in Nakuru Informal Settlements**
 Version 1.0 | June 2026
 
@@ -8,7 +8,7 @@ Version 1.0 | June 2026
 
 ### 1.1 Purpose
 
-Haki Yetu ("Our Rights" in Swahili) is an enterprise web platform serving as the digital hub for advocating, documenting, and advancing the rights of women in Nakuru's informal settlements — including Kaptembwo, Rhonda, Mwariki, Kivumbini, and Flamingo. The platform connects survivors, paralegals, field officers, partner NGOs, donors, and the general public through a unified, secure, and bilingual (English/Swahili) interface.
+Haki Yetu ("Our Rights" in Swahili) is an enterprise web platform serving as the digital hub for advocating, documenting, and advancing the rights of women in Nakuru's informal settlements - including Kaptembwo, Rhonda, Mwariki, Kivumbini, and Flamingo. The platform connects survivors, paralegals, field officers, partner NGOs, donors, and the general public through a unified, secure, and bilingual (English/Swahili) interface.
 
 ### 1.2 Objectives
 
@@ -34,7 +34,7 @@ Haki Yetu ("Our Rights" in Swahili) is an enterprise web platform serving as the
 
 ## 2. Technology Stack
 
-### 2.1 Backend — Django
+### 2.1 Backend - Django
 
 | Component | Technology |
 |---|---|
@@ -54,7 +54,7 @@ Haki Yetu ("Our Rights" in Swahili) is an enterprise web platform serving as the
 | Reverse proxy | Nginx |
 | WSGI server | Gunicorn |
 
-### 2.2 Frontend — Vue.js
+### 2.2 Frontend - Vue.js
 
 | Component | Technology |
 |---|---|
@@ -139,11 +139,11 @@ haki_yetu/
 #### `accounts` App
 
 **Models:**
-- `User` — extends `AbstractBaseUser`; fields: email (login), phone, preferred_language, settlement_zone, is_anonymous_reporter, mfa_enabled, last_login_ip
-- `Role` — name, permissions (M2M to Django permissions)
-- `UserProfile` — avatar, bio, organisation, title
-- `AuditLog` — user, action, target_model, target_id, ip_address, timestamp
-- `AnonymousSession` — token, created_at, expires_at (for anonymous case intake)
+- `User` - extends `AbstractBaseUser`; fields: email (login), phone, preferred_language, settlement_zone, is_anonymous_reporter, mfa_enabled, last_login_ip
+- `Role` - name, permissions (M2M to Django permissions)
+- `UserProfile` - avatar, bio, organisation, title
+- `AuditLog` - user, action, target_model, target_id, ip_address, timestamp
+- `AnonymousSession` - token, created_at, expires_at (for anonymous case intake)
 
 **API Endpoints:**
 ```
@@ -182,12 +182,12 @@ PATCH  /api/v1/users/{id}/role/          (admin)
 #### `cases` App
 
 **Models:**
-- `Case` — case_number (auto), status, type, severity, survivor (FK User nullable), assigned_officer (FK User), settlement_zone, description, is_anonymous, created_at, updated_at, closed_at
-- `CaseType` — name (GBV, Land Rights, Child Custody, Economic Abuse, etc.), slug
-- `CaseUpdate` — case (FK), author (FK User), note, update_type (status_change, note, escalation), timestamp
-- `CaseDocument` — case (FK), file, document_type, uploaded_by, is_sensitive
-- `CaseSafety` — case (FK), immediate_danger, shelter_needed, medical_needed, legal_aid_needed
-- `CaseReferral` — case (FK), referred_to (FK Organisation), referral_type, status, notes
+- `Case` - case_number (auto), status, type, severity, survivor (FK User nullable), assigned_officer (FK User), settlement_zone, description, is_anonymous, created_at, updated_at, closed_at
+- `CaseType` - name (GBV, Land Rights, Child Custody, Economic Abuse, etc.), slug
+- `CaseUpdate` - case (FK), author (FK User), note, update_type (status_change, note, escalation), timestamp
+- `CaseDocument` - case (FK), file, document_type, uploaded_by, is_sensitive
+- `CaseSafety` - case (FK), immediate_danger, shelter_needed, medical_needed, legal_aid_needed
+- `CaseReferral` - case (FK), referred_to (FK Organisation), referral_type, status, notes
 
 **Status Lifecycle:**
 ```
@@ -213,19 +213,19 @@ GET    /api/v1/cases/anonymous/{token}/
 ```
 
 **Celery Tasks:**
-- `send_case_intake_confirmation` — SMS/email on new case
-- `escalate_stale_cases` — daily task; flag cases unchanged > 14 days
-- `generate_weekly_case_summary` — for case officers
-- `purge_anonymous_sessions` — nightly; remove expired sessions
+- `send_case_intake_confirmation` - SMS/email on new case
+- `escalate_stale_cases` - daily task; flag cases unchanged > 14 days
+- `generate_weekly_case_summary` - for case officers
+- `purge_anonymous_sessions` - nightly; remove expired sessions
 
 ---
 
 #### `resources` App
 
 **Models:**
-- `Resource` — title, title_sw (Swahili), body (RichText), category (FK), tags (M2M), author (FK User), is_published, language, featured_image, download_file, view_count, created_at
-- `ResourceCategory` — name, name_sw, slug, icon, description
-- `ResourceTag` — name, slug
+- `Resource` - title, title_sw (Swahili), body (RichText), category (FK), tags (M2M), author (FK User), is_published, language, featured_image, download_file, view_count, created_at
+- `ResourceCategory` - name, name_sw, slug, icon, description
+- `ResourceTag` - name, slug
 
 **Categories:**
 Legal Rights | Health & Reproductive Rights | Land & Housing | Economic Empowerment | Safety & Protection | Child Rights | Documentation Guides | Policy & Advocacy
@@ -247,8 +247,8 @@ POST   /api/v1/resources/{slug}/view/  (public, increments counter)
 #### `events` App
 
 **Models:**
-- `Event` — title, title_sw, description, event_type (training, legal_clinic, community_meeting, webinar), location, settlement_zone, start_datetime, end_datetime, capacity, is_online, meeting_link, organiser (FK User/Org), image
-- `EventRegistration` — event (FK), user (FK nullable), name, phone, email, attended
+- `Event` - title, title_sw, description, event_type (training, legal_clinic, community_meeting, webinar), location, settlement_zone, start_datetime, end_datetime, capacity, is_online, meeting_link, organiser (FK User/Org), image
+- `EventRegistration` - event (FK), user (FK nullable), name, phone, email, attended
 
 **API Endpoints:**
 ```
@@ -265,9 +265,9 @@ GET    /api/v1/events/{id}/registrations/   (case_officer+)
 #### `reports` App
 
 **Models:**
-- `FieldReport` — submitted_by (FK User), settlement_zone, report_date, households_reached, women_engaged, incidents_documented, services_provided, challenges, recommendations, status
-- `ImpactMetric` — metric_name, value, period_start, period_end, settlement_zone, source
-- `DonorReport` — title, period, narrative (RichText), generated_by, pdf_file, is_published
+- `FieldReport` - submitted_by (FK User), settlement_zone, report_date, households_reached, women_engaged, incidents_documented, services_provided, challenges, recommendations, status
+- `ImpactMetric` - metric_name, value, period_start, period_end, settlement_zone, source
+- `DonorReport` - title, period, narrative (RichText), generated_by, pdf_file, is_published
 
 **API Endpoints:**
 ```
@@ -287,9 +287,9 @@ POST   /api/v1/reports/donor/generate/      (async Celery task)
 #### `referrals` App
 
 **Models:**
-- `Organisation` — name, org_type (legal_aid, shelter, hospital, police, ngo, cbo, government), settlement_zone, contact_name, phone, email, is_24hr, is_active, coordinates
-- `Service` — organisation (FK), service_name, description, is_free, availability
-- `ReferralRequest` — case (FK), organisation (FK), status, created_at, responded_at, outcome_notes
+- `Organisation` - name, org_type (legal_aid, shelter, hospital, police, ngo, cbo, government), settlement_zone, contact_name, phone, email, is_24hr, is_active, coordinates
+- `Service` - organisation (FK), service_name, description, is_free, availability
+- `ReferralRequest` - case (FK), organisation (FK), status, created_at, responded_at, outcome_notes
 
 **API Endpoints:**
 ```
@@ -306,7 +306,7 @@ PATCH  /api/v1/referrals/request/{id}/
 ### 3.3 Django Settings Configuration
 
 ```python
-# config/settings/base.py — key settings
+# config/settings/base.py - key settings
 
 INSTALLED_APPS = [
     # Django core
@@ -593,14 +593,14 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" },
 })
 
-// Request interceptor — attach JWT
+// Request interceptor - attach JWT
 api.interceptors.request.use((config) => {
   const token = useAuthStore().accessToken
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
-// Response interceptor — handle 401 token refresh
+// Response interceptor - handle 401 token refresh
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -687,7 +687,7 @@ Accessible in one tap from every page. Not indexed by search engines (meta `noin
 #### Register (`/register`)
 
 - Email, password, confirm password
-- Name (optional — can use alias)
+- Name (optional - can use alias)
 - Phone (optional, for SMS notifications)
 - Preferred language toggle
 - Settlement zone dropdown (optional)
@@ -702,26 +702,26 @@ Accessible in one tap from every page. Not indexed by search engines (meta `noin
 
 Multi-step form using VeeValidate:
 
-**Step 1 — Type of Incident**
+**Step 1 - Type of Incident**
 - Case type selector (GBV, Land, Economic Abuse, etc.)
 - Date/time of incident
 - Location (settlement zone + freetext address)
 
-**Step 2 — Description**
+**Step 2 - Description**
 - Describe what happened (rich textarea, min 30 chars)
 - Is this ongoing? (toggle)
 - Are you currently in danger? (yes/no → yes triggers emergency contacts overlay)
 
-**Step 3 — Your Needs**
+**Step 3 - Your Needs**
 - Checkboxes: Legal aid | Shelter | Medical attention | Counselling | Police report assistance | Other
 - Upload supporting documents (optional, 10MB max, accepted: .pdf .jpg .png)
 
-**Step 4 — Contact Preferences**
+**Step 4 - Contact Preferences**
 - Preferred contact method: Phone | Email | In-person | Do not contact
 - Best time to contact
 - Safe person to contact if we cannot reach you (optional)
 
-**Step 5 — Review & Submit**
+**Step 5 - Review & Submit**
 - Summary of entries
 - Data privacy statement
 - Submit → Celery task sends confirmation SMS/email, case officer notified
@@ -838,7 +838,7 @@ Data visualisations powered by vue-chartjs:
 - Django `SECURE_HSTS_SECONDS`, `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`
 - CORS restricted to production frontend domain
 - Sensitive file downloads served via signed S3 presigned URLs (15-minute expiry)
-- All case documents classified as sensitive — no public URLs
+- All case documents classified as sensitive - no public URLs
 - Rate limiting on intake endpoints (10 submissions/hour per IP)
 - Quick Exit button: clears `localStorage`, `sessionStorage`, replaces browser history, redirects to google.com
 
@@ -874,7 +874,7 @@ Data visualisations powered by vue-chartjs:
 - Display: Playfair Display (700 weight headings, 400 italic pull quotes)
 - Body: Inter (300 light, 400 regular, 500 medium, 600 semibold)
 
-**Signature element:** The Quick Exit button — present on every page, styled in a muted pill to avoid drawing attention, but functional in one tap. This is the platform's clearest statement of its purpose.
+**Signature element:** The Quick Exit button - present on every page, styled in a muted pill to avoid drawing attention, but functional in one tap. This is the platform's clearest statement of its purpose.
 
 ### 7.2 Core Vue Components
 
@@ -891,9 +891,9 @@ Data visualisations powered by vue-chartjs:
 | `AppSkeleton` | `lines`, `type` | Loading placeholder |
 | `AppPagination` | `count`, `page`, `pageSize` | API-linked pagination |
 | `CaseStatusBadge` | `status` | Colour-mapped case status display |
-| `QuickExitBtn` | — | Emergency page-leave button (always rendered in `App.vue`) |
-| `LanguageToggle` | — | EN / SW switcher, persists to `localStorage` |
-| `EmergencyBanner` | — | Dismissible hotline reminder on intake pages |
+| `QuickExitBtn` | - | Emergency page-leave button (always rendered in `App.vue`) |
+| `LanguageToggle` | - | EN / SW switcher, persists to `localStorage` |
+| `EmergencyBanner` | - | Dismissible hotline reminder on intake pages |
 
 ### 7.3 Responsive Breakpoints
 
@@ -917,7 +917,7 @@ All UI strings externalised to `src/i18n/en.json` and `src/i18n/sw.json`. Key na
   "hero": { "headline": "Your Rights Are Real.", ... },
   "intake": { "stepTypes": "Type of Incident", ... },
   "cases": { "status": { "active": "Active", "resolved": "Resolved", ... } },
-  "emergency": { "callNow": "Call Now — It's Free", ... },
+  "emergency": { "callNow": "Call Now - It's Free", ... },
   "errors": { "required": "This field is required", ... }
 }
 ```
@@ -1164,11 +1164,11 @@ Optimisation methods: Vite code splitting by route, image optimisation via Cloud
 
 | Phase | Timeline | Scope |
 |---|---|---|
-| Phase 1 — Foundation | Months 1–3 | Auth, public pages, resource library, emergency page |
-| Phase 2 — Intake | Months 3–5 | Case intake (authenticated + anonymous), referral map |
-| Phase 3 — Dashboard | Months 5–7 | Case management, field reports, notifications |
-| Phase 4 — Impact | Months 7–9 | Impact dashboards, donor reports, Celery automation |
-| Phase 5 — Hardening | Months 9–12 | Security audit, DPIA, WCAG audit, load testing, USSD integration |
+| Phase 1 - Foundation | Months 1–3 | Auth, public pages, resource library, emergency page |
+| Phase 2 - Intake | Months 3–5 | Case intake (authenticated + anonymous), referral map |
+| Phase 3 - Dashboard | Months 5–7 | Case management, field reports, notifications |
+| Phase 4 - Impact | Months 7–9 | Impact dashboards, donor reports, Celery automation |
+| Phase 5 - Hardening | Months 9–12 | Security audit, DPIA, WCAG audit, load testing, USSD integration |
 
 ---
 

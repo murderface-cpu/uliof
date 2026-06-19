@@ -28,7 +28,7 @@ const errors = ref({})
 const submitting = ref(false)
 
 const zoneOptions = computed(() => [
-  { value: '', label: '—' },
+  { value: '', label: '-' },
   ...SETTLEMENT_ZONES.map((z) => ({ value: z.value, label: z.labelEn })),
 ])
 const langOptions = [

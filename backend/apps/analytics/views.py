@@ -1,4 +1,4 @@
-"""Analytics views — lightweight page-view + event ingestion + KPI rollup."""
+"""Analytics views - lightweight page-view + event ingestion + KPI rollup."""
 from datetime import timedelta
 
 from django.db.models import Count

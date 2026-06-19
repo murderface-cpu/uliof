@@ -132,8 +132,8 @@ const copy = async () => {
           </div>
         </div>
         <div v-else-if="step === 4" class="space-y-4">
-          <p class="text-sm text-basalt-500">Optional — if you'd like us to follow up.</p>
-          <AppInput v-model="form.contact_preference" label="How can we contact you? (email/phone — leave blank for no contact)" />
+          <p class="text-sm text-basalt-500">Optional - if you'd like us to follow up.</p>
+          <AppInput v-model="form.contact_preference" label="How can we contact you? (email/phone - leave blank for no contact)" />
           <AppInput v-model="form.best_contact_time" :label="t('intake.bestTime')" />
         </div>
         <div class="mt-6 flex items-center justify-between">

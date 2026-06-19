@@ -1,4 +1,4 @@
-# Haki Yetu — Security & Compliance
+# Haki Yetu - Security & Compliance
 
 > Kenya Data Protection Act 2019 alignment, plus the international safeguarding standards referenced in the project spec.
 > Last reviewed: June 2026.
@@ -10,7 +10,7 @@
 Haki Yetu processes:
 
 - **Personal data** of survivors, field officers, paralegals, donors, partner organisation staff, and the general public
-- **Sensitive personal data** under the Act — including health, GBV case details, and information about children
+- **Sensitive personal data** under the Act - including health, GBV case details, and information about children
 - **Pseudonymous data** for anonymous case reporters (one-way SHA-256 token)
 
 Applicable law: **Kenya Data Protection Act, 2019**, plus the **Sexual Offences Act** (GBV reporting), the **Protection Against Domestic Violence Act 2015**, and the **Children Act**.
@@ -23,9 +23,9 @@ Applicable law: **Kenya Data Protection Act, 2019**, plus the **Sexual Offences 
 | --- | --- | --- | --- | --- |
 | Public | Resource articles, public events, organisation names | Postgres + cached on edge | Indefinite | None |
 | Internal | Case type / status metadata, aggregate reports | Postgres | Indefinite | Anonymise aggregations on request |
-| Personal — survivor | Name, phone, email, address, case description | Postgres (PII columns flagged for encryption) | 7 years from case closure | Soft-delete + anonymise on `DELETE /auth/me/` |
-| Personal — staff | Email, phone, last_login_ip, mfa_secret | Postgres | Term + 7 years | Soft-delete + anonymise on account closure |
-| Sensitive — case data | GBV narratives, safety flags, document uploads | Postgres + S3, `is_sensitive=True` | 7 years from case closure | Soft-delete on case erase; hard-delete media after retention window |
+| Personal - survivor | Name, phone, email, address, case description | Postgres (PII columns flagged for encryption) | 7 years from case closure | Soft-delete + anonymise on `DELETE /auth/me/` |
+| Personal - staff | Email, phone, last_login_ip, mfa_secret | Postgres | Term + 7 years | Soft-delete + anonymise on account closure |
+| Sensitive - case data | GBV narratives, safety flags, document uploads | Postgres + S3, `is_sensitive=True` | 7 years from case closure | Soft-delete on case erase; hard-delete media after retention window |
 | Pseudonymous | Anonymous tracking tokens | Postgres (SHA-256 hash only) | 90 days | Purged by `purge_anonymous_sessions` Celery task |
 | Audit | Every authenticated action | Postgres, append-only | Permanent | Never (append-only) |
 
@@ -66,7 +66,7 @@ A user with `case_officer` role in **Kaptembwo** cannot read or modify cases ass
 The spec requires a way to file and track a case without creating an account. We implement this as:
 
 1. `POST /api/v1/auth/anonymous-session/` issues a 32-byte URL-safe token and stores only `sha256(token)` plus a 90-day expiry. The plaintext token is returned exactly once.
-2. `POST /api/v1/cases/anonymous/` accepts the case payload with `X-Anonymous-Token: <token>` and stores the case with `survivor=None`, `is_anonymous=True`, `tracking_token_hash=sha256(<new_token>)`. The plaintext tracking token is returned in the response — the survivor is told to save it.
+2. `POST /api/v1/cases/anonymous/` accepts the case payload with `X-Anonymous-Token: <token>` and stores the case with `survivor=None`, `is_anonymous=True`, `tracking_token_hash=sha256(<new_token>)`. The plaintext tracking token is returned in the response - the survivor is told to save it.
 3. `GET /api/v1/cases/anonymous/<token>/` resolves the case by `tracking_token_hash` and returns only safe-to-share fields (no PII). This endpoint is throttled to 10 requests/hour per IP.
 
 Tokens are never stored in plaintext, never logged, and never sent in emails. The 90-day TTL means a survivor who never returns to check status has their session automatically purged.
@@ -100,7 +100,7 @@ u.save()
 
 The user can no longer log in. Their cases, where they were the reporter, are soft-deleted via `Case.delete()` which sets `is_deleted=True, deleted_at=now()`. The audit log retains the fact that an erasure happened (no PII, just the action).
 
-Production environments should run a periodic hard-delete pass to remove soft-deleted rows after the data-retention window — this is not in the demo seed but is documented in the spec.
+Production environments should run a periodic hard-delete pass to remove soft-deleted rows after the data-retention window - this is not in the demo seed but is documented in the spec.
 
 ---
 
@@ -133,11 +133,11 @@ Production environments should run a periodic hard-delete pass to remove soft-de
 
 ## 10. Safeguarding controls (Section 6.4)
 
-- **Case data isolation** — case-level read/write is enforced in the queryset layer; the case detail endpoint returns 404 for out-of-scope cases
-- **Field officer scope** — `for_user` filters to their settlement zone
-- **Anonymous token protection** — SHA-256 at rest, never logged, never in URLs (passed in headers only)
-- **Audit log download tracking** — every case document download is logged with user, IP, and UA
-- **No PII in error messages** — DRF error envelope exposes only field keys, not values
+- **Case data isolation** - case-level read/write is enforced in the queryset layer; the case detail endpoint returns 404 for out-of-scope cases
+- **Field officer scope** - `for_user` filters to their settlement zone
+- **Anonymous token protection** - SHA-256 at rest, never logged, never in URLs (passed in headers only)
+- **Audit log download tracking** - every case document download is logged with user, IP, and UA
+- **No PII in error messages** - DRF error envelope exposes only field keys, not values
 
 ---
 
@@ -180,8 +180,8 @@ Before going live:
 
 In the event of a suspected breach:
 
-1. **Contain** — rotate `SECRET_KEY`, invalidate all JWT refresh tokens, force password reset for affected users
-2. **Assess** — query `AuditLog` for the affected time window to identify the scope
-3. **Notify** — Kenya Data Protection Act requires notification to the **Office of the Data Protection Commissioner** within 72 hours of becoming aware of a breach affecting data subjects in Kenya, and to affected data subjects "without undue delay"
-4. **Document** — record the timeline in the audit log (`action='security.incident'`) for future reference
-5. **Review** — update threat model and add detection for the specific vector
+1. **Contain** - rotate `SECRET_KEY`, invalidate all JWT refresh tokens, force password reset for affected users
+2. **Assess** - query `AuditLog` for the affected time window to identify the scope
+3. **Notify** - Kenya Data Protection Act requires notification to the **Office of the Data Protection Commissioner** within 72 hours of becoming aware of a breach affecting data subjects in Kenya, and to affected data subjects "without undue delay"
+4. **Document** - record the timeline in the audit log (`action='security.incident'`) for future reference
+5. **Review** - update threat model and add detection for the specific vector

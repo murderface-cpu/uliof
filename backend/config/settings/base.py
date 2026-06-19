@@ -1,5 +1,5 @@
 """
-Haki Yetu — base Django settings.
+Haki Yetu - base Django settings.
 Loaded by development.py, production.py, test.py.
 """
 from pathlib import Path

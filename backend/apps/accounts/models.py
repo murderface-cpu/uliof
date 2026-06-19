@@ -74,7 +74,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin, TimestampedModel):
-    """Custom user — email login, role-based access, optional MFA."""
+    """Custom user - email login, role-based access, optional MFA."""
 
     email = models.EmailField(unique=True, db_index=True)
     full_name = models.CharField(max_length=150, blank=True)
@@ -170,7 +170,7 @@ class AuditLog(models.Model):
         return f"{self.user_id} {self.action} {self.target_model}:{self.target_id}"
 
     def save(self, *args, **kwargs):
-        # Section 6.4: append-only — block updates to existing rows
+        # Section 6.4: append-only - block updates to existing rows
         if self.pk and AuditLog.objects.filter(pk=self.pk).exists():
             return
         super().save(*args, **kwargs)

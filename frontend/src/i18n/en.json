@@ -98,7 +98,7 @@
     "immediateDanger": "I am in immediate danger",
     "immediateDangerDesc": "Get emergency contacts and a one-tap exit.",
     "report": "I want to report violence",
-    "reportDesc": "Submit a case — logged in or anonymously.",
+    "reportDesc": "Submit a case - logged in or anonymously.",
     "legal": "I need legal advice",
     "legalDesc": "Find a legal aid clinic or book a paralegal.",
     "shelter": "I need a safe place to stay",
@@ -111,12 +111,12 @@
   "emergency": {
     "title": "Emergency Help",
     "subtitle": "These lines are free and confidential.",
-    "callNow": "Call now — it's free",
+    "callNow": "Call now - it's free",
     "nationalHotline": "National GBV Hotline",
     "nationalHotlineNumber": "1195",
     "countyUnit": "Nakuru County GBV Unit",
     "amani": "Amani Counselling Centre",
-    "hospital": "Nakuru Level 5 Hospital — GBV Desk",
+    "hospital": "Nakuru Level 5 Hospital - GBV Desk",
     "police": "Nearest police station",
     "leaveSite": "Leave this site quickly",
     "leaveHint": "Pressing this button clears your browsing history and takes you to Google."
@@ -187,7 +187,7 @@
     "reviewTitle": "Review your case",
     "submit": "Submit case",
     "submitting": "Submitting…",
-    "anonymousWarning": "Anonymous submission — we'll generate a tracking token. Save it to check status later.",
+    "anonymousWarning": "Anonymous submission - we'll generate a tracking token. Save it to check status later.",
     "successTitle": "Your case was received",
     "successBody": "Save your tracking token securely. You'll need it to check status updates.",
     "tokenLabel": "Tracking token"
@@ -249,7 +249,7 @@
     "minLength": "Must be at least {n} characters",
     "passwordsMatch": "Passwords must match",
     "generic": "Something went wrong. Please try again.",
-    "network": "Network error — check your connection.",
+    "network": "Network error - check your connection.",
     "unauthorized": "Please sign in to continue.",
     "forbidden": "You don't have permission to do that."
   },

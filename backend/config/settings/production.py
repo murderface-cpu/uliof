@@ -1,4 +1,4 @@
-"""Production settings — extends base."""
+"""Production settings - extends base."""
 from .base import *  # noqa
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration

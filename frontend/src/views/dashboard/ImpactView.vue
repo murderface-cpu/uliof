@@ -62,7 +62,7 @@ const generatePdf = async () => {
     const today = new Date()
     const ninety = new Date(today.getTime() - 90 * 24 * 3600 * 1000)
     const res = await reportService.generateDonorReport({
-      title: `Programme Impact Report — ${today.toISOString().slice(0, 10)}`,
+      title: `Programme Impact Report - ${today.toISOString().slice(0, 10)}`,
       period_start: ninety.toISOString().slice(0, 10),
       period_end: today.toISOString().slice(0, 10),
       narrative: 'Auto-generated programme impact summary from the dashboard.',
@@ -77,7 +77,7 @@ const generatePdf = async () => {
     <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
       <div>
         <h1 class="section-heading">{{ $t('dashboard.impact') }}</h1>
-        <p class="muted">Programme-wide metrics — last 12 months.</p>
+        <p class="muted">Programme-wide metrics - last 12 months.</p>
       </div>
       <AppButton v-if="auth.hasRole('superadmin', 'donor')" variant="primary" @click="generatePdf">
         <Download class="w-4 h-4" /> Export donor report (PDF)

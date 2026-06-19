@@ -125,7 +125,7 @@ class CaseIntakeSerializer(serializers.ModelSerializer):
         request = self.context.get("request")
         survivor = None if is_anon else (request.user if request and request.user.is_authenticated else None)
 
-        # Set survivor to None for anonymous — they track via token
+        # Set survivor to None for anonymous - they track via token
         validated_data["survivor"] = survivor
         case = Case.objects.create(**validated_data)
 

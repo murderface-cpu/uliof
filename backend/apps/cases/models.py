@@ -143,7 +143,7 @@ class CaseUpdate(TimestampedModel):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.case.case_number} — {self.update_type} @ {self.created_at:%Y-%m-%d %H:%M}"
+        return f"{self.case.case_number} - {self.update_type} @ {self.created_at:%Y-%m-%d %H:%M}"
 
 
 class CaseDocument(TimestampedModel):
@@ -161,7 +161,7 @@ class CaseDocument(TimestampedModel):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.case.case_number} — {self.document_type}"
+        return f"{self.case.case_number} - {self.document_type}"
 
 
 class CaseSafety(TimestampedModel):

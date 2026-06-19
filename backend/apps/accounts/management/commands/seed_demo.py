@@ -1,4 +1,4 @@
-"""Seed Haki Yetu with realistic demo data — users, organisations, cases, resources, events.
+"""Seed Haki Yetu with realistic demo data - users, organisations, cases, resources, events.
 
 Idempotent: deletes existing demo data first when --flush is passed.
 """
@@ -157,7 +157,7 @@ class Command(BaseCommand):
             Page.objects.get_or_create(
                 slug=slug,
                 defaults={"title": title, "body": body, "is_published": True,
-                          "show_in_footer": slug != "about", "meta_description": f"{title} — Haki Yetu"},
+                          "show_in_footer": slug != "about", "meta_description": f"{title} - Haki Yetu"},
             )
 
         Announcement.objects.get_or_create(
@@ -238,9 +238,9 @@ class Command(BaseCommand):
     def _seed_organisations(self):
         orgs = [
             ("Amani Counselling Centre", "cbo", "kivumbini", "+254 700 100 200", True, -0.2870, 36.0800),
-            ("Nakuru Level 5 Hospital — GBV Desk", "hospital", "rhonda", "+254 700 100 201", True, -0.2900, 36.0700),
+            ("Nakuru Level 5 Hospital - GBV Desk", "hospital", "rhonda", "+254 700 100 201", True, -0.2900, 36.0700),
             ("Nakuru County GBV Unit", "government", "kaptembwo", "+254 700 100 202", True, -0.2950, 36.0850),
-            ("Kituo cha Sheria — Nakuru", "legal_aid", "kaptembwo", "+254 700 100 203", False, -0.2860, 36.0810),
+            ("Kituo cha Sheria - Nakuru", "legal_aid", "kaptembwo", "+254 700 100 203", False, -0.2860, 36.0810),
             ("CEDOVIP Nakuru", "ngo", "mwariki", "+254 700 100 204", False, -0.2820, 36.0750),
             ("Rhonda Safe House", "shelter", "rhonda", "+254 700 100 205", True, -0.2910, 36.0710),
             ("Flamingo Community Policing", "police", "flamingo", "+254 700 100 206", True, -0.2780, 36.0900),
@@ -253,14 +253,14 @@ class Command(BaseCommand):
                     "org_type": otype, "settlement_zone": zone, "phone": phone,
                     "is_24hr": is_24, "latitude": Decimal(str(lat)), "longitude": Decimal(str(lng)),
                     "is_active": True, "address": zone.title() + ", Nakuru",
-                    "description": f"{name} — community service partner in {zone.title()}.",
+                    "description": f"{name} - community service partner in {zone.title()}.",
                 },
             )
             services_for = {
                 "Amani Counselling Centre": [("Trauma Counselling", True, "Mon–Sat 8am–6pm")],
-                "Nakuru Level 5 Hospital — GBV Desk": [("Post-rape medical care", True, "24/7")],
+                "Nakuru Level 5 Hospital - GBV Desk": [("Post-rape medical care", True, "24/7")],
                 "Nakuru County GBV Unit": [("GBV case reporting", True, "24/7")],
-                "Kituo cha Sheria — Nakuru": [("Legal aid clinic", True, "Tue & Thu 9am–4pm")],
+                "Kituo cha Sheria - Nakuru": [("Legal aid clinic", True, "Tue & Thu 9am–4pm")],
                 "CEDOVIP Nakuru": [("Women's rights education", True, "Mon–Fri 9am–5pm")],
                 "Rhonda Safe House": [("Emergency shelter", True, "24/7")],
                 "Flamingo Community Policing": [("Incident reporting", True, "24/7")],
@@ -276,9 +276,9 @@ class Command(BaseCommand):
     def _seed_events(self):
         organiser = User.objects.filter(role="content_manager").first()
         for i, (title, etype, zone, start_offset, capacity) in enumerate([
-            ("Legal Aid Clinic — Kaptembwo", "legal_clinic", "kaptembwo", 7, 30),
+            ("Legal Aid Clinic - Kaptembwo", "legal_clinic", "kaptembwo", 7, 30),
             ("Women's Rights Workshop", "training", "mwariki", 14, 50),
-            ("Community Dialogue — Flamingo", "community_meeting", "flamingo", 21, 80),
+            ("Community Dialogue - Flamingo", "community_meeting", "flamingo", 21, 80),
             ("Webinar: Domestic Violence Act Explained", "webinar", "", 28, 200),
             ("Outreach: Kivumbini", "outreach", "kivumbini", 35, 40),
         ]):
@@ -288,7 +288,7 @@ class Command(BaseCommand):
                 defaults={
                     "title_sw": title,
                     "slug": title.lower().replace(" ", "-")[:240],
-                    "description": f"{title} — open to women, paralegals, and community leaders in {zone or 'all zones'}.",
+                    "description": f"{title} - open to women, paralegals, and community leaders in {zone or 'all zones'}.",
                     "event_type": etype,
                     "location": zone.title() + " Community Hall" if zone else "Online",
                     "settlement_zone": zone,
@@ -333,7 +333,7 @@ class Command(BaseCommand):
             case_status = "closed" if status == "closed" else status
             case = Case.objects.create(
                 type=ctype, severity=severity, status=case_status,
-                title=f"Case #{i+1} — {ctype.title()} in {zone.title()}",
+                title=f"Case #{i+1} - {ctype.title()} in {zone.title()}",
                 description=(
                     f"Reporter described an incident involving {ctype} in the {zone.title()} area. "
                     "The case has been logged and assigned for follow-up. Confidential notes attached."

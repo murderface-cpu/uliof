@@ -113,7 +113,7 @@ coverage/
 junit.xml
 test-results/
 
-# ── Secrets (defence in depth — never commit) ──────────────────────────
+# ── Secrets (defence in depth - never commit) ──────────────────────────
 *.pem
 *.key
 *.p12

@@ -1,4 +1,4 @@
-# Haki Yetu — API Reference
+# Haki Yetu - API Reference
 
 > Complete reference for every public endpoint.
 > Base URL (dev): `http://127.0.0.1:8000/api/v1/`
@@ -174,14 +174,14 @@ Response: `{ "token": "...", "expires_at": "..." }`. Token TTL: 90 days. Use `X-
 All `/users/` endpoints require `superadmin` role.
 
 ```http
-GET    /api/v1/users/                 — list, filter role|is_active|settlement_zone|mfa_enabled
-GET    /api/v1/users/{id}/            — detail
-PATCH  /api/v1/users/{id}/role/       — { "role": "case_officer" }
+GET    /api/v1/users/                 - list, filter role|is_active|settlement_zone|mfa_enabled
+GET    /api/v1/users/{id}/            - detail
+PATCH  /api/v1/users/{id}/role/       - { "role": "case_officer" }
 POST   /api/v1/users/{id}/deactivate/
 POST   /api/v1/users/{id}/reactivate/
 
-GET    /api/v1/roles/                 — read-only
-GET    /api/v1/audit-logs/            — append-only log; filter action|target_model|user
+GET    /api/v1/roles/                 - read-only
+GET    /api/v1/audit-logs/            - append-only log; filter action|target_model|user
 ```
 
 ---
@@ -213,11 +213,11 @@ POST   /api/v1/cases/
   "needs": { "legal_aid": true, "shelter": true, "medical": false, "counselling": false, "police_report": false },
   "contact_preference": "phone",
   "best_contact_time": "mornings",
-  "safe_contact": "Sister — +254700000001"
+  "safe_contact": "Sister - +254700000001"
 }
 ```
 
-Result scoping is enforced by `CaseQuerySet.for_user(user)` — see ARCHITECTURE §2.7.
+Result scoping is enforced by `CaseQuerySet.for_user(user)` - see ARCHITECTURE §2.7.
 
 ### My cases (auth required)
 
@@ -235,14 +235,14 @@ PATCH  /api/v1/cases/{id}/   (status, severity, assigned_officer, etc.)
 ### Nested actions
 
 ```http
-GET    /api/v1/cases/{id}/updates/         — case timeline
+GET    /api/v1/cases/{id}/updates/         - case timeline
 POST   /api/v1/cases/{id}/updates/         { "note": "...", "update_type": "note" }
 
-GET    /api/v1/cases/{id}/documents/       — list uploaded files
+GET    /api/v1/cases/{id}/documents/       - list uploaded files
 POST   /api/v1/cases/{id}/documents/       multipart: file, document_type (default "evidence")
 DELETE /api/v1/cases/{id}/documents/{doc_id}/
 
-GET    /api/v1/cases/{id}/safety/          — CaseSafety (medical/shelter/legal/counselling flags)
+GET    /api/v1/cases/{id}/safety/          - CaseSafety (medical/shelter/legal/counselling flags)
 PATCH  /api/v1/cases/{id}/safety/          { "immediate_danger": true, ... }
 
 POST   /api/v1/cases/{id}/referral/        { "referred_to": <org_id>, "referral_type": "legal_aid", "notes": "..." }
@@ -275,9 +275,9 @@ Returns safe-to-share fields plus the update log. Never returns survivor PII.
 ```http
 GET    /api/v1/resources/             ?category=legal-rights&language=en&search=police&ordering=-created_at
 GET    /api/v1/resources/{slug}/
-GET    /api/v1/resources/featured/    — top 6 by view_count then recency
-POST   /api/v1/resources/{slug}/view/ — public, increments view_count
-GET    /api/v1/resources-categories/ — list of 8 categories
+GET    /api/v1/resources/featured/    - top 6 by view_count then recency
+POST   /api/v1/resources/{slug}/view/ - public, increments view_count
+GET    /api/v1/resources-categories/ - list of 8 categories
 ```
 
 Write endpoints require `content_manager` or `superadmin`.
@@ -288,9 +288,9 @@ Write endpoints require `content_manager` or `superadmin`.
 
 ```http
 GET  /api/v1/events/                  ?event_type=training&settlement_zone=kaptembwo
-GET  /api/v1/events/upcoming/         — start_datetime >= now, order by start
+GET  /api/v1/events/upcoming/         - start_datetime >= now, order by start
 GET  /api/v1/events/{id}/
-POST /api/v1/events/{id}/register/    — public
+POST /api/v1/events/{id}/register/    - public
        { "name": "...", "phone": "...", "email": "..." }
 GET  /api/v1/events/{id}/registrations/  (case_officer+)
 ```
@@ -313,15 +313,15 @@ POST /api/v1/reports/field/         (field_officer+)
 ### Impact
 
 ```http
-GET /api/v1/reports/impact/summary/      — last 12 months
-GET /api/v1/reports/impact/by-settlement/ — per-zone counts (active/closed)
+GET /api/v1/reports/impact/summary/      - last 12 months
+GET /api/v1/reports/impact/by-settlement/ - per-zone counts (active/closed)
 ```
 
 ### Donor reports
 
 ```http
 GET  /api/v1/reports/donor/         ?is_published=true
-POST /api/v1/reports/donor/generate/    (superadmin|donor) — kicks off Celery task
+POST /api/v1/reports/donor/generate/    (superadmin|donor) - kicks off Celery task
        { "title": "...", "period_start": "2026-04-01", "period_end": "2026-06-30", "narrative": "..." }
 ```
 
@@ -332,7 +332,7 @@ POST /api/v1/reports/donor/generate/    (superadmin|donor) — kicks off Celery 
 ```http
 GET  /api/v1/referrals/organisations/         ?org_type=legal_aid&settlement_zone=kaptembwo&is_24hr=true
 GET  /api/v1/referrals/organisations/{id}/
-GET  /api/v1/referrals/organisations/map/     — GeoJSON FeatureCollection for Leaflet
+GET  /api/v1/referrals/organisations/map/     - GeoJSON FeatureCollection for Leaflet
 GET  /api/v1/referrals/services/              ?is_free=true&organisation__org_type=shelter
 POST /api/v1/referrals/request/               (case_officer+)
        { "case": <case_id>, "organisation": <org_id>, "service": <id|null>, "notes": "..." }
@@ -349,8 +349,8 @@ GeoJSON feature properties: `id, name, org_type, settlement_zone, phone, is_24hr
 ```http
 GET /api/v1/cms/pages/            ?show_in_footer=true
 GET /api/v1/cms/pages/{slug}/
-GET /api/v1/cms/hero/active/      — current hero (headline, tagline, cta, background_image_url)
-GET /api/v1/cms/announcements/    — currently active (within starts_at/ends_at window)
+GET /api/v1/cms/hero/active/      - current hero (headline, tagline, cta, background_image_url)
+GET /api/v1/cms/announcements/    - currently active (within starts_at/ends_at window)
 ```
 
 ---
@@ -358,9 +358,9 @@ GET /api/v1/cms/announcements/    — currently active (within starts_at/ends_at
 ## 10. Notifications (`/notifications/`)
 
 ```http
-GET    /api/v1/notifications/                 — current user's notifications
-POST   /api/v1/notifications/{id}/read/       — mark one read
-POST   /api/v1/notifications/read-all/        — mark all read
+GET    /api/v1/notifications/                 - current user's notifications
+POST   /api/v1/notifications/{id}/read/       - mark one read
+POST   /api/v1/notifications/read-all/        - mark all read
 ```
 
 ---
@@ -368,8 +368,8 @@ POST   /api/v1/notifications/read-all/        — mark all read
 ## 11. Analytics (`/analytics/`)
 
 ```http
-GET  /api/v1/analytics/kpi/         — public-safe counters (women reached, cases resolved, etc.)
-POST /api/v1/analytics/track/       — public, throttled
+GET  /api/v1/analytics/kpi/         - public-safe counters (women reached, cases resolved, etc.)
+POST /api/v1/analytics/track/       - public, throttled
        { "kind": "page_view", "path": "/resources/foo", "metadata": {...} }
 ```
 

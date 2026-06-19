@@ -228,7 +228,7 @@ const submitRefer = async () => {
           <AppCard padding="md">
             <h2 class="font-display text-clay-800 font-bold mb-2">Details</h2>
             <dl class="text-sm space-y-1.5">
-              <div class="flex justify-between"><dt class="text-basalt-500">Assigned to</dt><dd>{{ c.assigned_officer_name || '—' }}</dd></div>
+              <div class="flex justify-between"><dt class="text-basalt-500">Assigned to</dt><dd>{{ c.assigned_officer_name || '-' }}</dd></div>
               <div class="flex justify-between"><dt class="text-basalt-500">Anonymous</dt><dd>{{ c.is_anonymous ? 'Yes' : 'No' }}</dd></div>
               <div class="flex justify-between"><dt class="text-basalt-500">Opened</dt><dd>{{ formatDateTime(c.created_at) }}</dd></div>
               <div v-if="c.closed_at" class="flex justify-between"><dt class="text-basalt-500">Closed</dt><dd>{{ formatDateTime(c.closed_at) }}</dd></div>

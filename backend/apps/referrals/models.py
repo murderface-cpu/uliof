@@ -47,7 +47,7 @@ class Service(TimestampedModel):
         ordering = ["service_name"]
 
     def __str__(self):
-        return f"{self.service_name} — {self.organisation.name}"
+        return f"{self.service_name} - {self.organisation.name}"
 
 
 class ReferralRequest(TimestampedModel):

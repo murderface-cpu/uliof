@@ -1,4 +1,4 @@
-# Haki Yetu — Deployment Guide
+# Haki Yetu - Deployment Guide
 
 > From local development to production on Kubernetes, with concrete commands for each environment.
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 2. Local development — quick path
+## 2. Local development - quick path
 
 ### 2a. SQLite (fastest start, no Docker)
 
@@ -41,10 +41,10 @@ npm run dev
 ```
 
 Open:
-- SPA — `http://127.0.0.1:5173`
-- API — `http://127.0.0.1:8000`
-- Admin — `http://127.0.0.1:8000/admin/` (login: `admin@hakiyetu.org` / `Demo!Pass2026`)
-- Swagger — `http://127.0.0.1:8000/api/docs/`
+- SPA - `http://127.0.0.1:5173`
+- API - `http://127.0.0.1:8000`
+- Admin - `http://127.0.0.1:8000/admin/` (login: `admin@hakiyetu.org` / `Demo!Pass2026`)
+- Swagger - `http://127.0.0.1:8000/api/docs/`
 
 ### 2b. Full stack with Docker Compose
 
@@ -78,7 +78,7 @@ Backend (`backend/.env`):
 
 ```env
 # Django
-SECRET_KEY=<generated — see "generate" below>
+SECRET_KEY=<generated - see "generate" below>
 DEBUG=False
 ALLOWED_HOSTS=hakiyetu.org,www.hakiyetu.org,api.hakiyetu.org
 
@@ -114,7 +114,7 @@ FRONTEND_URL=https://hakiyetu.org
 CORS_ALLOWED_ORIGINS=https://hakiyetu.org,https://www.hakiyetu.org
 
 # Encryption
-ENCRYPTION_KEY=<generated — see below>
+ENCRYPTION_KEY=<generated - see below>
 ```
 
 Generate secrets:
@@ -390,9 +390,9 @@ The audit log is the most critical dataset for forensic purposes. Treat it as im
 
 ## 12. Rollback
 
-1. **Frontend** — CDN rollback to previous hash; immediate
-2. **Backend** — `kubectl rollout undo deployment/hakiyetu-backend`; the old image runs in seconds. If a migration is the cause, run a forward-fix migration instead — never edit a deployed migration
-3. **Database** — restore from the most recent `pg_dump` (always test the restore on staging first)
-4. **Celery beat** — beat is stateless; old + new versions coordinate via `django_celery_beat` rows. Beating twice for a few minutes is safe; missing a beat slot is not
+1. **Frontend** - CDN rollback to previous hash; immediate
+2. **Backend** - `kubectl rollout undo deployment/hakiyetu-backend`; the old image runs in seconds. If a migration is the cause, run a forward-fix migration instead - never edit a deployed migration
+3. **Database** - restore from the most recent `pg_dump` (always test the restore on staging first)
+4. **Celery beat** - beat is stateless; old + new versions coordinate via `django_celery_beat` rows. Beating twice for a few minutes is safe; missing a beat slot is not
 
-Always capture the version you're rolling back **from** — the audit log will already record who triggered the rollback, but make the version explicit in the incident ticket.
+Always capture the version you're rolling back **from** - the audit log will already record who triggered the rollback, but make the version explicit in the incident ticket.

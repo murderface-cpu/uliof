@@ -48,7 +48,7 @@ const kpiCards = computed(() => {
       <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_30%_50%,#EFB84A,transparent_50%)]"></div>
       <div class="container-page py-16 md:py-24 relative">
         <div class="max-w-3xl">
-          <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-amber-300 text-clay-800 mb-4">Haki Yetu — Our Rights</span>
+          <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-amber-300 text-clay-800 mb-4">Haki Yetu - Our Rights</span>
           <h1 class="heading-hero text-ivory-100 font-bold mb-4">
             {{ hero?.headline || t('hero.headline') }}
           </h1>

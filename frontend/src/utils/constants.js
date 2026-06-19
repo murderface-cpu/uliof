@@ -1,4 +1,4 @@
-// Shared constants — settlement zones, case types, severity, status
+// Shared constants - settlement zones, case types, severity, status
 
 export const SETTLEMENT_ZONES = [
   { value: 'kaptembwo', labelEn: 'Kaptembwo', labelSw: 'Kaptembwo' },

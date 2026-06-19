@@ -1,4 +1,4 @@
-"""Test settings — extends base. Uses in-memory SQLite, locmem cache, no celery."""
+"""Test settings - extends base. Uses in-memory SQLite, locmem cache, no celery."""
 from .base import *  # noqa
 
 DEBUG = False

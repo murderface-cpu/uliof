@@ -1,4 +1,4 @@
-# Haki Yetu — Documentation
+# Haki Yetu - Documentation
 
 Everything you need to develop, deploy, secure, and contribute to the Haki Yetu platform.
 

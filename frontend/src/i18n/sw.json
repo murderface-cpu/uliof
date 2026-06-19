@@ -98,7 +98,7 @@
     "immediateDanger": "Niko hatarini sasa",
     "immediateDangerDesc": "Pata nambari za dharura na kitufe cha kutoka haraka.",
     "report": "Nataka kuripoti unyanyasaji",
-    "reportDesc": "Wasilisha kesi — umeingia au kwa siri.",
+    "reportDesc": "Wasilisha kesi - umeingia au kwa siri.",
     "legal": "Nahitaji ushauri wa kisheria",
     "legalDesc": "Tafuta kliniki ya msaada wa kisheria au hifadhi wakili.",
     "shelter": "Nahitaji mahali pa kukaa salama",
@@ -111,12 +111,12 @@
   "emergency": {
     "title": "Msaada wa Dharura",
     "subtitle": "Nambari hizi ni za bure na za siri.",
-    "callNow": "Piga sasa — ni bure",
+    "callNow": "Piga sasa - ni bure",
     "nationalHotline": "Simu ya Kitaifa ya GBV",
     "nationalHotlineNumber": "1195",
     "countyUnit": "Kitengo cha GBV cha Kaunti ya Nakuru",
     "amani": "Kituo cha Ushauri cha Amani",
-    "hospital": "Hospitali ya Nakuru Level 5 — GBV",
+    "hospital": "Hospitali ya Nakuru Level 5 - GBV",
     "police": "Kituo cha polisi karibu",
     "leaveSite": "Ondoka kwenye tovuti hii haraka",
     "leaveHint": "Kubofya kitufe hiki kunafuta historia yako ya kuvinjari na kukupeleka kwenye Google."
@@ -187,7 +187,7 @@
     "reviewTitle": "Kagua kesi yako",
     "submit": "Wasilisha kesi",
     "submitting": "Inawasilisha…",
-    "anonymousWarning": "Uwasilishaji wa siri — tutazalisha tokeni ya ufuatiliaji. Ihifadhi ili kuangalia hali baadaye.",
+    "anonymousWarning": "Uwasilishaji wa siri - tutazalisha tokeni ya ufuatiliaji. Ihifadhi ili kuangalia hali baadaye.",
     "successTitle": "Kesi yako imepokelewa",
     "successBody": "Hifadhi tokeni yako ya ufuatiliaji salama. Utaihitaji kuangalia masasisho.",
     "tokenLabel": "Tokeni ya ufuatiliaji"
@@ -249,7 +249,7 @@
     "minLength": "Lazima iwe angalau herufi {n}",
     "passwordsMatch": "Manenosiri lazima yalingane",
     "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena.",
-    "network": "Hitilafu ya mtandao — angalia muunganisho wako.",
+    "network": "Hitilafu ya mtandao - angalia muunganisho wako.",
     "unauthorized": "Tafadhali ingia ili uendelee.",
     "forbidden": "Huna ruhusa kufanya hivyo."
   },

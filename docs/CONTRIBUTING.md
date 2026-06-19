@@ -10,9 +10,9 @@ We are committed to providing a welcoming and inclusive experience for everyone,
 
 The platform itself serves survivors of gender-based violence. Please be especially thoughtful about:
 
-- **Trauma-informed language** — avoid sensationalist framing; never use case data for entertainment
-- **Privacy** — never log, print, or commit PII, even in tests
-- **Imagery** — use the supplied neutral illustrations; do not upload photos of real survivors
+- **Trauma-informed language** - avoid sensationalist framing; never use case data for entertainment
+- **Privacy** - never log, print, or commit PII, even in tests
+- **Imagery** - use the supplied neutral illustrations; do not upload photos of real survivors
 
 ---
 
@@ -49,20 +49,20 @@ You should now have:
 ### Python / Django
 
 - **Python 3.11+**; follow PEP 8
-- **Django apps** are vertical slices — keep models, serializers, views, urls, admin, and tasks in the same `apps/<name>/` directory
+- **Django apps** are vertical slices - keep models, serializers, views, urls, admin, and tasks in the same `apps/<name>/` directory
 - **Cross-cutting** code goes in `core/`
-- **Settings** are split per environment — never check production secrets into `base.py`
-- **Migrations** — always commit migrations; never edit a deployed migration
-- **Soft-delete** — use `core.models.SoftDeleteModel` for any data subject to the right-to-erasure
-- **Audit** — emit an `AuditLog` entry on every state change
+- **Settings** are split per environment - never check production secrets into `base.py`
+- **Migrations** - always commit migrations; never edit a deployed migration
+- **Soft-delete** - use `core.models.SoftDeleteModel` for any data subject to the right-to-erasure
+- **Audit** - emit an `AuditLog` entry on every state change
 
 ### TypeScript / Vue
 
-- **Vue 3 Composition API** with `<script setup>` — no Options API
+- **Vue 3 Composition API** with `<script setup>` - no Options API
 - **Tailwind** utility classes for styling; brand tokens are defined in `tailwind.config.js`
 - **Pinia** for shared state; **composables** for component-local logic
-- **i18n** — every user-facing string must live in `src/i18n/en.json` and `src/i18n/sw.json`. Never hard-code English text in templates
-- **Accessibility** — every interactive element must be reachable by keyboard and have a meaningful `aria-label`
+- **i18n** - every user-facing string must live in `src/i18n/en.json` and `src/i18n/sw.json`. Never hard-code English text in templates
+- **Accessibility** - every interactive element must be reachable by keyboard and have a meaningful `aria-label`
 - **No `any`** in TypeScript code; if you really need it, justify in a comment
 
 ### File layout
@@ -123,7 +123,7 @@ pytest --cov=apps --cov=core  # with coverage
 Conventions:
 - Use `pytest` and `pytest-django` (configured in `requirements/development.txt`)
 - Test classes use the `APITestCase` pattern for endpoints and direct `pytest` functions for models/utils
-- Use the `settings.test` config (in-memory SQLite, eager Celery) — see `pytest.ini` / `pyproject.toml`
+- Use the `settings.test` config (in-memory SQLite, eager Celery) - see `pytest.ini` / `pyproject.toml`
 - Every Celery task must have a corresponding test
 - Every new permission class must be tested with a matrix of role × endpoint
 
@@ -138,7 +138,7 @@ npm run test:watch    # watch mode
 Conventions:
 - Component tests use `@vue/test-utils`
 - Pinia stores are tested by creating a fresh store in each test
-- API service tests use MSW (Mock Service Worker) — already in devDeps
+- API service tests use MSW (Mock Service Worker) - already in devDeps
 - E2E tests live in `e2e/` and use Playwright
 
 ### Critical E2E paths (per spec §12)
@@ -172,7 +172,7 @@ For **security issues**, **do not** file a public issue. Email `security@hakiyet
 1. Open an issue first if the change is non-trivial (more than ~50 lines or any architectural decision)
 2. Fork the repo and create a branch from `main`
 3. Make your changes; keep commits small and the diff focused
-4. Update tests — a feature without tests is not done
+4. Update tests - a feature without tests is not done
 5. Update `docs/ARCHITECTURE.md` if you changed a structural decision
 6. Update `docs/API_REFERENCE.md` if you added or changed an endpoint
 7. Update `frontend/src/i18n/en.json` and `sw.json` for any new user-facing strings
@@ -186,7 +186,7 @@ For **security issues**, **do not** file a public issue. Email `security@hakiyet
 - [ ] Tests cover the new code path
 - [ ] No PII in tests, logs, or fixtures
 - [ ] i18n strings added in both `en` and `sw`
-- [ ] No new Tailwind raw colors — only brand tokens
+- [ ] No new Tailwind raw colors - only brand tokens
 - [ ] Audit log entry emitted for state changes
 - [ ] No regressions in the existing test suite
 
@@ -233,7 +233,7 @@ Even in development:
 
 1. Bump version in `backend/apps/accounts/__init__.py` and `frontend/package.json`
 2. Update `CHANGELOG.md` with the new version's highlights
-3. Tag: `git tag -a v1.2.0 -m "v1.2.0 — add M2A receiver for referral webhooks"`
+3. Tag: `git tag -a v1.2.0 -m "v1.2.0 - add M2A receiver for referral webhooks"`
 4. Push: `git push origin main --tags`
 5. CI builds and pushes Docker images with the tag
 6. CD deploys to staging, runs smoke tests, then to production
