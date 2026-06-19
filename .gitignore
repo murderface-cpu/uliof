@@ -1,0 +1,122 @@
+# ── Python / Django ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+!media/.gitkeep
+staticfiles/
+celerybeat-schedule
+celerybeat-schedule.db
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# mypy / linters
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+pyrightconfig.json
+
+# ── Node / Vue / Vite ──────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.npm/
+.yarn/
+.pnp.*
+
+# Build outputs
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/.nuxt/
+frontend/.output/
+*.local
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/lerna-debug.log*
+
+# Cache
+.eslintcache
+.stylelintcache
+.parcel-cache
+
+# Editor
+.history/
+
+# ── Docker ──────────────────────────────────────────────────────────────
+# Override files
+docker-compose.override.yml
+
+# ── OS ──────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+ehthumbs.db
+Desktop.ini
+
+# ── Test / coverage ─────────────────────────────────────────────────────
+coverage/
+*.lcov
+junit.xml
+test-results/
+
+# ── Secrets (defence in depth — never commit) ──────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.gitleaks.toml

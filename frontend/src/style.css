@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global base ─────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory-100 text-basalt-900;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-clay-800;
+    letter-spacing: -0.01em;
+  }
+  a { @apply text-clay-400 hover:text-clay-600 transition-colors; }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-400;
+  }
+  /* Skip-to-content for a11y (Section 6.4) */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-basalt-900 focus:text-ivory-100 focus:px-4 focus:py-2 focus:rounded;
+  }
+}
+
+/* ── Components ──────────────────────────────────────────────────────── */
+@layer components {
+  .container-page { @apply max-w-container mx-auto px-4 sm:px-6 lg:px-8; }
+  .container-narrow { @apply max-w-3xl mx-auto px-4 sm:px-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 font-medium rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-sm { @apply text-sm px-3 py-1.5; }
+  .btn-md { @apply text-base px-4 py-2.5; }
+  .btn-lg { @apply text-base px-6 py-3; }
+  .btn-primary { @apply bg-clay-400 text-ivory-100 hover:bg-clay-500; }
+  .btn-teal { @apply bg-teal-400 text-ivory-100 hover:bg-teal-500; }
+  .btn-outline { @apply border border-clay-400 text-clay-400 hover:bg-clay-50; }
+  .btn-ghost { @apply text-clay-800 hover:bg-basalt-50; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .card { @apply bg-white rounded shadow-card border border-basalt-50; }
+  .card-hoverable { @apply transition-shadow hover:shadow-card-hover; }
+  .field { @apply w-full rounded border border-basalt-100 px-3 py-2 text-basalt-900 placeholder:text-basalt-300 focus:border-teal-400 focus:ring-1 focus:ring-teal-400; }
+  .field-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500; }
+  .label { @apply block text-sm font-medium text-basalt-700 mb-1; }
+  .badge { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded; }
+  .badge-clay { @apply bg-clay-50 text-clay-800; }
+  .badge-teal { @apply bg-teal-50 text-teal-700; }
+  .badge-amber { @apply bg-amber-50 text-amber-700; }
+  .badge-red { @apply bg-red-50 text-red-700; }
+  .badge-basalt { @apply bg-basalt-50 text-basalt-700; }
+  .heading-hero { @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight; }
+  .section-heading { @apply text-2xl sm:text-3xl font-bold; }
+  .muted { @apply text-basalt-500; }
+  .divider { @apply h-px w-full bg-basalt-50; }
+  .link-quiet { @apply text-basalt-500 hover:text-clay-400; }
+}
+
+/* ── Leaflet integration ────────────────────────────────────────────── */
+@import 'leaflet/dist/leaflet.css';
+.leaflet-container { @apply rounded shadow-card; }
+.leaflet-popup-content-wrapper { @apply rounded shadow-card-hover; }
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in-up { animation: fadeInUp 0.3s ease-out; }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#5C2F14"/>
+  <path d="M32 14 L24 32 L32 28 L40 32 Z" fill="#EFB84A"/>
+  <circle cx="32" cy="44" r="4" fill="#F7F2E2"/>
+  <text x="32" y="56" font-family="serif" font-size="8" fill="#F7F2E2" text-anchor="middle" font-weight="700">H.Y.</text>
+</svg>
